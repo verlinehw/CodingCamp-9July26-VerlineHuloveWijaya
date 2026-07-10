@@ -1,0 +1,469 @@
+/* ============================================================
+   CSS Custom Properties
+   ============================================================ */
+:root {
+  /* Colours */
+  --clr-primary:      #1a2744;   /* dark navy */
+  --clr-primary-dark: #111c38;   /* deeper navy for hover/border */
+  --clr-accent:       #4f8ef7;   /* bright blue accent */
+  --clr-accent-hover: #3a7ae0;
+  --clr-danger:       #e05252;
+  --clr-danger-hover: #c43c3c;
+  --clr-success:      #3ecf8e;
+
+  --clr-bg:           #f0f4fb;   /* page background */
+  --clr-surface:      #ffffff;   /* card background */
+  --clr-surface-alt:  #f7f9fc;   /* subtle tinted surface */
+  --clr-text:         #1f2d3d;   /* primary text */
+  --clr-text-muted:   #6b7a99;   /* secondary / placeholder text */
+  --clr-border:       #dce3f0;
+
+  /* Spacing */
+  --space-xs:  0.25rem;   /*  4px */
+  --space-sm:  0.5rem;    /*  8px */
+  --space-md:  1rem;      /* 16px */
+  --space-lg:  1.5rem;    /* 24px */
+  --space-xl:  2rem;      /* 32px */
+  --space-2xl: 3rem;      /* 48px */
+
+  /* Border-radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md:  0 4px 12px rgba(0, 0, 0, 0.10);
+  --shadow-lg:  0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-card: 0 2px 8px rgba(26, 39, 68, 0.10);
+
+  /* Typography */
+  --font-base: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-sm:   0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg:   1.125rem;
+  --font-size-xl:   1.5rem;
+  --font-size-2xl:  2rem;
+  --line-height: 1.5;
+
+  /* Layout */
+  --header-height: 72px;
+  --max-width: 1200px;
+  --col-left: minmax(380px, 1fr);
+  --col-right: minmax(300px, 480px);
+}
+
+/* ============================================================
+   Base Reset
+   ============================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height);
+  color: var(--clr-text);
+  background-color: var(--clr-bg);
+  min-height: 100vh;
+}
+
+img,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+/* ============================================================
+   App Wrapper
+   ============================================================ */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--space-lg);
+}
+
+/* ============================================================
+   App Header
+   ============================================================ */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;                          /* always visible above content */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: var(--header-height);
+  padding: var(--space-md) var(--space-xl);
+  background-color: var(--clr-primary);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  margin: 0 calc(-1 * var(--space-lg));  /* bleed to wrapper edges */
+}
+
+/* ============================================================
+   App Title
+   ============================================================ */
+.app-title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--clr-surface);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Balance Card
+   ============================================================ */
+.balance-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+  background-color: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  backdrop-filter: blur(4px);
+  min-width: 140px;
+  flex-shrink: 0;
+}
+
+.balance-label {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ============================================================
+   Balance Amount  (Requirement 4.1 — always visible)
+   ============================================================ */
+.balance-amount {
+  font-size: var(--font-size-2xl);
+  font-weight: 800;
+  color: var(--clr-success);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  /* Ensure the value is never clipped */
+  white-space: nowrap;
+  overflow: visible;
+}
+
+/* ============================================================
+   App Main — Two-column CSS Grid
+   Left column  : form + transaction list
+   Right column : chart
+   ============================================================ */
+.app-main {
+  display: grid;
+  grid-template-columns: var(--col-left) var(--col-right);
+  gap: var(--space-xl);
+  align-items: start;
+  padding: var(--space-xl) 0;
+  flex: 1;
+}
+
+/* ============================================================
+   Left Column
+   ============================================================ */
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* ============================================================
+   Right Column
+   ============================================================ */
+.right-column {
+  position: sticky;
+  top: calc(var(--header-height) + var(--space-lg));
+}
+
+/* ============================================================
+   Cards
+   ============================================================ */
+.card {
+  background-color: var(--clr-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-xl);
+  border: 1px solid var(--clr-border);
+}
+
+.card-title {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--clr-primary);
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-sm);
+  border-bottom: 2px solid var(--clr-border);
+}
+
+/* ============================================================
+   Form
+   ============================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.form-group label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--clr-text);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  background-color: var(--clr-surface-alt);
+  color: var(--clr-text);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-group input::placeholder {
+  color: var(--clr-text-muted);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(79, 142, 247, 0.18);
+  background-color: var(--clr-surface);
+}
+
+.error-msg {
+  font-size: var(--font-size-sm);
+  color: var(--clr-danger);
+  min-height: 1.2em;
+  display: block;
+}
+
+/* ============================================================
+   Add Expense Button
+   ============================================================ */
+.btn-add {
+  display: block;
+  width: 100%;
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--clr-accent);
+  color: #ffffff;
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  margin-top: var(--space-sm);
+  transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-add:hover {
+  background-color: var(--clr-accent-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-add:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* ============================================================
+   Transaction List
+   ============================================================ */
+.transaction-list-wrapper {
+  max-height: 380px;
+  overflow-y: auto;
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--clr-border) transparent;
+}
+
+.transaction-list-wrapper::-webkit-scrollbar {
+  width: 6px;
+}
+
+.transaction-list-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.transaction-list-wrapper::-webkit-scrollbar-thumb {
+  background-color: var(--clr-border);
+  border-radius: 3px;
+}
+
+.transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* Individual transaction item — injected by JS */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--clr-surface-alt);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-md);
+  transition: box-shadow 0.15s ease;
+}
+
+.transaction-item:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.transaction-name {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.transaction-meta {
+  font-size: var(--font-size-sm);
+  color: var(--clr-text-muted);
+}
+
+.transaction-amount {
+  font-size: var(--font-size-lg);
+  font-weight: 700;
+  color: var(--clr-danger);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--clr-danger);
+  cursor: pointer;
+  font-size: var(--font-size-lg);
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn-delete:hover {
+  background-color: var(--clr-danger);
+  color: #ffffff;
+}
+
+/* ============================================================
+   Empty State
+   ============================================================ */
+.empty-state {
+  text-align: center;
+  color: var(--clr-text-muted);
+  font-size: var(--font-size-sm);
+  padding: var(--space-xl) var(--space-md);
+}
+
+/* ============================================================
+   Chart Card
+   ============================================================ */
+.chart-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-height: 340px;
+}
+
+.chart-container canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ============================================================
+   Responsive — single-column below 768 px
+   ============================================================ */
+@media (max-width: 768px) {
+  :root {
+    --col-left: 1fr;
+    --col-right: 1fr;
+  }
+
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+
+  .app-header {
+    flex-wrap: wrap;
+    min-height: auto;
+    padding: var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .app-title {
+    font-size: var(--font-size-lg);
+  }
+
+  .balance-card {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .right-column {
+    position: static;
+  }
+}
